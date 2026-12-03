@@ -43,6 +43,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BattleSystem.cs" />
+    <Compile Include="Character.cs" />
+    <Compile Include="CharacterInformation.cs" />
+    <Compile Include="CharacterSearch.cs" />
+    <Compile Include="CharacterSort.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
