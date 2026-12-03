@@ -8,12 +8,12 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
 {
     internal class Character
     {
-        int ID { get; set; }
-        string Name { get; set; }
-        string Type { get; set; }
-        int Health { get; set; }
-        int Attack { get; set; }
-        int Defence { get; set; }
+        public int ID { get; set; }
+        public string Name { get; set; }
+        public string Type { get; set; }
+        public int Health { get; set; }
+        public int Attack { get; set; }
+        public int Defence { get; set; }
 
         public Character()
         {
