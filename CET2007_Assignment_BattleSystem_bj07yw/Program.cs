@@ -31,17 +31,23 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             int Input = Convert.ToInt16(Console.ReadLine());
 
             if (Input == 1)
+            {
+                battleSystem.Units = Units; // Loads Units again incase it got sorted
                 battleSystem.BattleStart();
+            }
             else if (Input == 2)
                 charSearcher.Search();
             else if (Input == 3)
-                charSearcher.Search();
+                Units = charSorter.Sort();
             else if (Input == 4)
+            {
+                charInfo.Units = Units;
                 charInfo.Info();
+            }
             else if (Input == 5)
                 Console.WriteLine("Temp for exit system");
             else
-                Console.WriteLine("Input not recognised, please enter a value 1-5"); //add a loop back to the prompt
+                Console.WriteLine("Input not recognised, please enter a value 1-5"); // Add a loop back to the prompt
         }
     }
 }
