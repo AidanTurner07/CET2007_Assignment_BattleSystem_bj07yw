@@ -25,8 +25,9 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             Defence = 0;
         }
 
-        public Character(int health, int attack, int defence) // enemy
+        public Character(string name, int health, int attack, int defence) // enemy
         {
+            Name = name;
             Health = health;
             Attack = attack;
             Defence = defence;
@@ -44,7 +45,10 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
 
         public override string ToString()
         {
-            return "ID: " + ID + ", Name: " + Name + ", Class: " + Type + ", Health: " + Health + ", Attack: " + Attack + ", Defence: " + Defence;
+            if (ID != 0)
+                return "ID: " + ID + ", Name: " + Name + ", Class: " + Type + ", Health: " + Health + ", Attack: " + Attack + ", Defence: " + Defence; // Player ToString()
+            else
+                return "Name: " + Name + " Health: " + Health + " Attack: " + Attack + " Defence: " + Defence; // Enemy ToString()
         }
     }
 }

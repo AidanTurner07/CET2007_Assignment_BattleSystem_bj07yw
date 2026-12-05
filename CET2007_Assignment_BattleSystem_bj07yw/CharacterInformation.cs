@@ -9,6 +9,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
     internal class CharacterInformation
     {
         public List<Character> Units { get; set; }
+        public int Input { get; set; }
         public CharacterInformation(List<Character> units)
         {
             Units = units;
@@ -17,9 +18,19 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         public void Info()
         {
             Console.WriteLine("Select a character:");
-            for (int i = 1; i < Units.Count + 1; i++)
+            for (int i = 0; i < Units.Count; i++)
             {
-                Console.WriteLine("[" + i + "]" + Units[i].ToString());
+                Console.WriteLine("[" + i + "]" + Units[i].Name + " - " + Units[i].Type);
+            }
+
+            int Input = Convert.ToInt16(Console.ReadLine());
+            if (Input > 0 && Input < Units.Count)
+            {
+                Units[Input - 1].ToString();
+            }
+            else
+            {
+                Console.WriteLine("Invalid Input"); //loop back
             }
         }
     }

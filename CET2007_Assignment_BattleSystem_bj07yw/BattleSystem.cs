@@ -13,6 +13,8 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         public List<Character> Units { get; set; }
         public bool Defending { get; set; }
         public bool BattleActive { get; set; } = true;
+        public bool Acted { get; set; }
+        public int TurnCounter { get; set; }
 
         public BattleSystem(List<Character> units)
         {
@@ -24,17 +26,19 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             Console.WriteLine("Select a character:"); // Character selection
             for (int i = 1; i < Units.Count + 1; i++)
             {
-                Console.WriteLine("[" + i + "]" +  Units[i].ToString()); // displays options
+                Console.WriteLine("[" + i + "]" + Units[i].Name + " - " + Units[i].Type); // displays options
             }
 
             int UnitInput = Convert.ToInt16(Console.ReadLine());
 
             if (UnitInput > 0 && UnitInput < Units.Count)
-                Player = Units[UnitInput];
+                Player = Units[UnitInput - 1];
             else
                 Console.WriteLine("Input out of range"); // loop to prompt again
 
-            Enemy = new Character(30, 12, 12);
+            Enemy = new Character("Goblin", 30, 12, 12);
+            BattleActive = true;
+            TurnCounter = 1;
 
             BattleTurn();
         }
@@ -43,6 +47,8 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         {
             while (BattleActive)
             {
+                Console.WriteLine("==0 Turn: " + TurnCounter + " ===");
+
                 Console.WriteLine("Choose your action:");
                 Console.WriteLine("[1] - Attack");
                 Console.WriteLine("[2] - Defend");
@@ -67,8 +73,14 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                     Console.WriteLine("Invalid input"); //implement a loop back to the option
                 }
 
-                Console.WriteLine("=== Enemy turn ===");
-                Player.Health = Attack(Enemy.Attack, Player.Defence, Player.Health, Defending);
+
+
+                if (Acted)
+                {
+                    Console.WriteLine("=== Enemy turn ===");
+                    Player.Health = Attack(Enemy.Attack, Player.Defence, Player.Health, Defending);
+                    TurnCounter++;
+                }
             }
         }
 
@@ -84,12 +96,14 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                 damage = 1;
 
             health = health - damage;
+            Acted = true;
             return health;
         }
 
         public void Defend()
         {
             Defending = true;
+            Acted = true;
         }
 
         public void Special()
@@ -108,6 +122,8 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             }
             else
                 Console.WriteLine("No valid class found");
+
+            Acted = true;
         }
 
         public void Info()
@@ -123,7 +139,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             else if (Input == 2)
                 Enemy.ToString();
             else
-                Console.WriteLine("Invalid input"); // expand
+                Console.WriteLine("Invalid input"); // expand and loop
         }
     }
 }
