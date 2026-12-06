@@ -24,9 +24,9 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         public void BattleStart() // initialises values for the battle (the player's chosen character and an enemy to fight)
         {
             Console.WriteLine("Select a character:"); // Character selection
-            for (int i = 1; i < Units.Count + 1; i++)
+            for (int i = 0; i < Units.Count; i++)
             {
-                Console.WriteLine("[" + i + "]" + Units[i].Name + " - " + Units[i].Type); // displays options
+                Console.WriteLine("[" + (i + 1) + "]" + Units[i].Name + " - " + Units[i].Type); // displays options
             }
 
             int UnitInput = Convert.ToInt16(Console.ReadLine());
@@ -48,6 +48,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             while (BattleActive)
             {
                 Console.WriteLine("=== Turn: " + TurnCounter + " ===");
+                Console.WriteLine("Player Health: " + Player.Health + " Enemy Health: " + Enemy.Health);
 
                 Console.WriteLine("Choose your action:");
                 Console.WriteLine("[1] - Attack");
@@ -84,6 +85,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                 if (Acted)
                 {
                     Console.WriteLine("=== Enemy turn ===");
+                    Console.WriteLine("The enemy attacks!");
                     Player.Health = Attack(Enemy.Attack, Player.Defence, Player.Health, Defending);
                     if (Player.Health <= 0)
                     {
@@ -120,12 +122,14 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                 damage = 1;
 
             health = health - damage;
+            Console.WriteLine("Dealt " + damage + " damage!");
             Acted = true;
             return health;
         }
 
         public void Defend()
         {
+            Console.WriteLine("You defend for the next attack!");
             Defending = true;
             Acted = true;
         }
@@ -134,15 +138,19 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         {
             if (Player.Type == "Knight")
             {
+                Console.WriteLine("Shield Bash!");
                 Enemy.Health = Attack(Player.Attack + 5, Enemy.Defence, Enemy.Health, false); // Shield bash, increased attack to deal more damage
             }
             else if (Player.Type == "Archer")
             {
+                Console.WriteLine("Power Shot!");
                 Enemy.Health = Attack(Player.Attack + 5, Enemy.Defence, Enemy.Health, false); // Power shot, increased attack to deal more damage - consider changing to be unique
             }
             else if (Player.Type == "Mage")
             {
+                Console.WriteLine("Cure Wounds!");
                 Player.Health =+ 10; // Recovers the player's health
+                Console.WriteLine("Healed 10 damage!");
             }
             else
                 Console.WriteLine("No valid class found");
