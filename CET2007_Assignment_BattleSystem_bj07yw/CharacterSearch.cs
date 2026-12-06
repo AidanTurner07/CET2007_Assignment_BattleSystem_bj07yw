@@ -1,26 +1,30 @@
 ﻿using System;
+using System.CodeDom.Compiler;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using WeatherStation;
 
 namespace CET2007_Assignment_BattleSystem_bj07yw
 {
     internal class CharacterSearch
     {
+        private Logger logger;
         public List<Character> Units { get; set; }
-        public List<Character> MatchList { get; set; }
         public string StringSearch { get; set; }
         public int IntSearch { get; set; }
         public bool Matched { get; set; }
 
         public CharacterSearch(List<Character> units)
         {
+            logger = Logger.GetInstance();
             Units = units;
         }
 
         public void Search()
         {
+            List<Character> MatchList = new List<Character>();
 
             Console.WriteLine("Would you like to search for a string or an integer"); // could be optimised by taking the search term as a var then checking the type received
 
@@ -43,7 +47,10 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                         Matched = true;
 
                     if (Matched) // used to prevent duplicate entries
+                    {
                         MatchList.Add(Units[i]);
+                        Matched = false;
+                    }
                 }
 
             }
@@ -65,7 +72,10 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                         Matched = true;
 
                     if (Matched) // used to prevent duplicate entries
+                    {
                         MatchList.Add(Units[i]);
+                        Matched = false;
+                    } // used to prevent duplicate entries
                 }
             }
 
@@ -81,15 +91,13 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
 
                 foreach (var Unit in MatchList)
                 {
-                    Unit.ToString();
+                    Console.WriteLine(Unit.ToString());
                 }
             }
             else
                 Console.WriteLine("No matches found");
 
             MatchList.Clear();
-
-
         }
     }
 }

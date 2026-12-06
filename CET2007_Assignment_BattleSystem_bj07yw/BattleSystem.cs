@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using WeatherStation;
 
 namespace CET2007_Assignment_BattleSystem_bj07yw
 {
     internal class BattleSystem
     {
+        private Logger logger;
         public Character Player { get; set; }
         public Character Enemy { get; set; }
         public List<Character> Units { get; set; }
@@ -18,11 +20,14 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
 
         public BattleSystem(List<Character> units)
         {
+            logger = Logger.GetInstance();
             Units = units;
         }
 
-        public void BattleStart() // initialises values for the battle (the player's chosen character and an enemy to fight)
+        public void BattleStart(List<Character> units) // initialises values for the battle (the player's chosen character and an enemy to fight)
         {
+            logger.Log("Battle Started");
+            Units = units;
             Console.WriteLine("Select a character:"); // Character selection
             for (int i = 0; i < Units.Count; i++)
             {
@@ -47,8 +52,11 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         {
             while (BattleActive)
             {
+                Acted = false;
                 Console.WriteLine("=== Turn: " + TurnCounter + " ===");
                 Console.WriteLine("Player Health: " + Player.Health + " Enemy Health: " + Enemy.Health);
+
+                logger.Log("Turn: " + TurnCounter);
 
                 Console.WriteLine("Choose your action:");
                 Console.WriteLine("[1] - Attack");
@@ -60,13 +68,24 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                 int Input = Convert.ToInt16(Console.ReadLine());
 
                 if (Input == 1)
+                {
+                    logger.Log("Player attacks");
                     Enemy.Health = Attack(Player.Attack, Enemy.Defence, Enemy.Health, false);
+                }
                 else if (Input == 2)
+                {
+                    logger.Log("Player defends");
                     Defend();
+                }
                 else if (Input == 3)
+                {
+                    logger.Log("Player uses a special");
                     Special();
+                }
                 else if (Input == 4)
+                {
                     Info();
+                }
                 else if (Input == 5)
                     Console.WriteLine("Temp for quitting");
                 else
@@ -82,8 +101,12 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                 }
 
 
-                if (Acted)
+                if (Acted == true && BattleActive)
                 {
+                    Acted = false;
+
+                    logger.Log("Enemy attacks");
+
                     Console.WriteLine("=== Enemy turn ===");
                     Console.WriteLine("The enemy attacks!");
                     Player.Health = Attack(Enemy.Attack, Player.Defence, Player.Health, Defending);
@@ -99,15 +122,14 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             {
                 Console.WriteLine("=== YOU LOSE ===");
                 Console.WriteLine("Returning to main menu");
+                logger.Log("Player lost");
             }
             else
             {
                 Console.WriteLine("=== YOU WIN ===");
                 Console.WriteLine("Returning to main menu");
+                logger.Log("Player won");
             }
-
-
-
         }
 
         public int Attack(int attack, int defence, int health, bool defending) // has input variables to work for both player and enemy attacks
@@ -124,6 +146,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             health = health - damage;
             Console.WriteLine("Dealt " + damage + " damage!");
             Acted = true;
+            logger.Log(damage + " damage dealt");
             return health;
         }
 
@@ -139,11 +162,13 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             if (Player.Type == "Knight")
             {
                 Console.WriteLine("Shield Bash!");
+                logger.Log("Shield Bash used");
                 Enemy.Health = Attack(Player.Attack + 5, Enemy.Defence, Enemy.Health, false); // Shield bash, increased attack to deal more damage
             }
             else if (Player.Type == "Archer")
             {
                 Console.WriteLine("Power Shot!");
+                logger.Log("Power Shot used");
                 Enemy.Health = Attack(Player.Attack + 5, Enemy.Defence, Enemy.Health, false); // Power shot, increased attack to deal more damage - consider changing to be unique
             }
             else if (Player.Type == "Mage")
@@ -151,6 +176,8 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                 Console.WriteLine("Cure Wounds!");
                 Player.Health =+ 10; // Recovers the player's health
                 Console.WriteLine("Healed 10 damage!");
+                logger.Log("Cure Wounds used");
+                logger.Log("Player healed 10 damage");
             }
             else
                 Console.WriteLine("No valid class found");
@@ -167,9 +194,9 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             int Input = Convert.ToInt16(Console.ReadLine()); // try catch exception
 
             if (Input == 1)
-                Player.ToString();
+                Console.WriteLine(Player.ToString());
             else if (Input == 2)
-                Enemy.ToString();
+                Console.WriteLine(Enemy.ToString());
             else
             {
                 Console.WriteLine("Invalid input");

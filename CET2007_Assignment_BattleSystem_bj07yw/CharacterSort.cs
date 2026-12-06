@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using WeatherStation;
 
 namespace CET2007_Assignment_BattleSystem_bj07yw
 {
     internal class CharacterSort
     {
+        private Logger logger;
         public List<Character> Units { get; set; }
 
         public string SortType { get; set; }
@@ -16,6 +18,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
 
         public CharacterSort(List<Character> units)
         {
+            logger = Logger.GetInstance();
             Units = units;
         }
 
@@ -45,7 +48,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
 
                     while (j >= 0 && Units[j].ID > key)
                     {
-                        Units[j + 1].ID = Units[j].ID;
+                        Units[j + 1] = Units[j];
                         j--;
                     }
                     Units[j + 1] = TempChar; // Modified to work with a class
@@ -146,7 +149,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             Console.WriteLine("Sorted List:");
             foreach(Character c in Units)
             {
-                c.ToString();
+                Console.WriteLine(c.ToString());
             }
 
             return Units;

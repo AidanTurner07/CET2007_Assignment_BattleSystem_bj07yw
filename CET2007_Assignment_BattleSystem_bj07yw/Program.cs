@@ -4,6 +4,7 @@ using System.ComponentModel.Design;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using WeatherStation;
 
 namespace CET2007_Assignment_BattleSystem_bj07yw
 {
@@ -11,6 +12,9 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
     {
         static void Main(string[] args)
         {
+            Logger logger = Logger.GetInstance();
+            string filePath = "readings.json";
+
             bool Active = true;
 
             List<Character> Units = new List<Character>();
@@ -22,6 +26,8 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             CharacterSearch charSearcher = new CharacterSearch(Units);
             CharacterSort charSorter = new CharacterSort(Units);
             CharacterInformation charInfo = new CharacterInformation(Units);
+
+            logger.Log("Game Started");
 
             while (Active)
             {
@@ -36,8 +42,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
 
                 if (Input == 1) // Battle
                 {
-                    battleSystem.Units = Units; // Reloads Units again incase it got sorted
-                    battleSystem.BattleStart();
+                    battleSystem.BattleStart(Units);
                 }
                 else if (Input == 2) // Search
                     charSearcher.Search();
@@ -45,8 +50,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                     Units = charSorter.Sort();
                 else if (Input == 4) // Info
                 {
-                    charInfo.Units = Units; // Reloads Units
-                    charInfo.Info();
+                    charInfo.Info(Units);
                 }
                 else if (Input == 5)
                 {
