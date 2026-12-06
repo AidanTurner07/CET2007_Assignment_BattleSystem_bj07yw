@@ -12,7 +12,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         public Character Enemy { get; set; }
         public List<Character> Units { get; set; }
         public bool Defending { get; set; }
-        public bool BattleActive { get; set; } = true;
+        public bool BattleActive { get; set; }
         public bool Acted { get; set; }
         public int TurnCounter { get; set; }
 
@@ -47,12 +47,12 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         {
             while (BattleActive)
             {
-                Console.WriteLine("==0 Turn: " + TurnCounter + " ===");
+                Console.WriteLine("=== Turn: " + TurnCounter + " ===");
 
                 Console.WriteLine("Choose your action:");
                 Console.WriteLine("[1] - Attack");
                 Console.WriteLine("[2] - Defend");
-                Console.WriteLine("[3] - Special"); // consider changing "special" to the class specific special
+                Console.WriteLine("[3] - Special"); // consider changing "special" to the class specific name
                 Console.WriteLine("[4] - Information");
                 Console.WriteLine("[5] - Quit");
 
@@ -75,13 +75,37 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
 
 
 
+                if (Enemy.Health <= 0)
+                {
+                    BattleActive = false;
+                }
+
+
                 if (Acted)
                 {
                     Console.WriteLine("=== Enemy turn ===");
                     Player.Health = Attack(Enemy.Attack, Player.Defence, Player.Health, Defending);
+                    if (Player.Health <= 0)
+                    {
+                        BattleActive = false;
+                    }
                     TurnCounter++;
                 }
             }
+
+            if (Player.Health <= 0)
+            {
+                Console.WriteLine("=== YOU LOSE ===");
+                Console.WriteLine("Returning to main menu");
+            }
+            else
+            {
+                Console.WriteLine("=== YOU WIN ===");
+                Console.WriteLine("Returning to main menu");
+            }
+
+
+
         }
 
         public int Attack(int attack, int defence, int health, bool defending) // has input variables to work for both player and enemy attacks
@@ -132,14 +156,17 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             Console.WriteLine("[1] - " + Player.Name + " (You)");
             Console.WriteLine("[2] - Enemy");
 
-            int Input = Convert.ToInt16(Console.ReadLine());
+            int Input = Convert.ToInt16(Console.ReadLine()); // try catch exception
 
             if (Input == 1)
                 Player.ToString();
             else if (Input == 2)
                 Enemy.ToString();
             else
-                Console.WriteLine("Invalid input"); // expand and loop
+            {
+                Console.WriteLine("Invalid input");
+                Info();
+            }
         }
     }
 }

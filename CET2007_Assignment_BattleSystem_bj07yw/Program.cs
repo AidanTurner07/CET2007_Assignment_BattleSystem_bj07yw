@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,6 +11,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
     {
         static void Main(string[] args)
         {
+            bool Active = true;
 
             List<Character> Units = new List<Character>();
             Units.Add(new Character(1, "Chuck", "Knight", 30, 15, 10));
@@ -21,33 +23,39 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             CharacterSort charSorter = new CharacterSort(Units);
             CharacterInformation charInfo = new CharacterInformation(Units);
 
-            Console.WriteLine("Select an action:");
-            Console.WriteLine("[1] - Start a battle");
-            Console.WriteLine("[2] - Search a character");
-            Console.WriteLine("[3] - Sort characters");
-            Console.WriteLine("[4] - View available characters");
-            Console.WriteLine("[5] - Quit");
-
-            int Input = Convert.ToInt16(Console.ReadLine());
-
-            if (Input == 1)
+            while (Active)
             {
-                battleSystem.Units = Units; // Loads Units again incase it got sorted
-                battleSystem.BattleStart();
+                Console.WriteLine("Select an action:");
+                Console.WriteLine("[1] - Start a battle");
+                Console.WriteLine("[2] - Search a character");
+                Console.WriteLine("[3] - Sort characters");
+                Console.WriteLine("[4] - View available characters");
+                Console.WriteLine("[5] - Quit");
+
+                int Input = Convert.ToInt16(Console.ReadLine());
+
+                if (Input == 1) // Battle
+                {
+                    battleSystem.Units = Units; // Reloads Units again incase it got sorted
+                    battleSystem.BattleStart();
+                }
+                else if (Input == 2) // Search
+                    charSearcher.Search();
+                else if (Input == 3) // Sort
+                    Units = charSorter.Sort();
+                else if (Input == 4) // Info
+                {
+                    charInfo.Units = Units; // Reloads Units
+                    charInfo.Info();
+                }
+                else if (Input == 5)
+                {
+                    Console.WriteLine("Exiting Game...");
+                    Active = false;
+                }
+                else
+                    Console.WriteLine("Input not recognised, please enter a value 1-5"); // Add a loop back to the prompt
             }
-            else if (Input == 2)
-                charSearcher.Search();
-            else if (Input == 3)
-                Units = charSorter.Sort();
-            else if (Input == 4)
-            {
-                charInfo.Units = Units;
-                charInfo.Info();
-            }
-            else if (Input == 5)
-                Console.WriteLine("Temp for exit system");
-            else
-                Console.WriteLine("Input not recognised, please enter a value 1-5"); // Add a loop back to the prompt
         }
     }
 }

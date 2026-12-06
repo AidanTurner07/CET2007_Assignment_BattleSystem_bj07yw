@@ -33,7 +33,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             Defence = defence;
         }
 
-        public Character(int id, string name, string type, int health, int attack, int defence)
+        public Character(int id, string name, string type, int health, int attack, int defence) // player
         {
             ID = id;
             Name = name;

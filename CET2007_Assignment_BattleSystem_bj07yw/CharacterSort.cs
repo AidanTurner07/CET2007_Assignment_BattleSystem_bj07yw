@@ -120,7 +120,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                 }
             }
 
-            else if (Input == 6) // Defend Sort
+            else if (Input == 6) // Defence Sort
             {
                 for (int i = 1; i < Units.Count(); i++)
                 {
