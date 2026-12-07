@@ -16,6 +16,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             string filePath = "readings.json";
 
             bool Active = true;
+            int Input;
 
             List<Character> Units = new List<Character>();
             Units.Add(new Character(1, "Chuck", "Knight", 30, 15, 10));
@@ -31,34 +32,41 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
 
             while (Active)
             {
-                Console.WriteLine("Select an action:");
-                Console.WriteLine("[1] - Start a battle");
-                Console.WriteLine("[2] - Search a character");
-                Console.WriteLine("[3] - Sort characters");
-                Console.WriteLine("[4] - View available characters");
-                Console.WriteLine("[5] - Quit");
+                try
+                {
+                    Console.WriteLine("Select an action:");
+                    Console.WriteLine("[1] - Start a battle");
+                    Console.WriteLine("[2] - Search a character");
+                    Console.WriteLine("[3] - Sort characters");
+                    Console.WriteLine("[4] - View available characters");
+                    Console.WriteLine("[5] - Quit");
 
-                int Input = Convert.ToInt16(Console.ReadLine());
+                    Input = Convert.ToInt16(Console.ReadLine());
 
-                if (Input == 1) // Battle
-                {
-                    battleSystem.BattleStart(Units);
+                    if (Input == 1) // Battle
+                    {
+                        battleSystem.BattleStart(Units);
+                    }
+                    else if (Input == 2) // Search
+                        charSearcher.Search();
+                    else if (Input == 3) // Sort
+                        Units = charSorter.Sort();
+                    else if (Input == 4) // Info
+                    {
+                        charInfo.Info(Units);
+                    }
+                    else if (Input == 5)
+                    {
+                        Console.WriteLine("Exiting Game...");
+                        Active = false;
+                    }
+                    else
+                        Console.WriteLine("Input not recognised, please enter a value 1-5"); // Add a loop back to the prompt
                 }
-                else if (Input == 2) // Search
-                    charSearcher.Search();
-                else if (Input == 3) // Sort
-                    Units = charSorter.Sort();
-                else if (Input == 4) // Info
+                catch (Exception)
                 {
-                    charInfo.Info(Units);
+                    Console.WriteLine("Invalid input, please enter a value 1-5");
                 }
-                else if (Input == 5)
-                {
-                    Console.WriteLine("Exiting Game...");
-                    Active = false;
-                }
-                else
-                    Console.WriteLine("Input not recognised, please enter a value 1-5"); // Add a loop back to the prompt
             }
         }
     }

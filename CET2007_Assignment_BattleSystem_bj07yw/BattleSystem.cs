@@ -13,10 +13,11 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         public Character Player { get; set; }
         public Character Enemy { get; set; }
         public List<Character> Units { get; set; }
+        public int TurnCounter { get; set; }
+        public int Input { get; set; }
         public bool Defending { get; set; }
         public bool BattleActive { get; set; }
         public bool Acted { get; set; }
-        public int TurnCounter { get; set; }
 
         public BattleSystem(List<Character> units)
         {
@@ -28,18 +29,33 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         {
             logger.Log("Battle Started");
             Units = units;
-            Console.WriteLine("Select a character:"); // Character selection
-            for (int i = 0; i < Units.Count; i++)
+            Player = null;
+            Input = 0;
+
+
+            while(Player == null)
             {
-                Console.WriteLine("[" + (i + 1) + "]" + Units[i].Name + " - " + Units[i].Type); // displays options
+                try
+                {
+                    Console.WriteLine("Select a character:"); // Character selection
+                    for (int i = 0; i < Units.Count; i++)
+                    {
+                        Console.WriteLine("[" + (i + 1) + "]" + Units[i].Name + " - " + Units[i].Type); // displays options
+                    }
+
+                    Input = Convert.ToInt16(Console.ReadLine());
+
+                    if (Input > 0 && Input < Units.Count + 1)
+                        Player = Units[Input - 1];
+                    else
+                        Console.WriteLine("Input out of range, please enter a value 1 to " + Units.Count); // loop to prompt again
+                }
+                catch(Exception)
+                {
+                    Console.WriteLine("Invalid input, please enter a value 1 to " + Units.Count);
+                }
             }
 
-            int UnitInput = Convert.ToInt16(Console.ReadLine());
-
-            if (UnitInput > 0 && UnitInput < Units.Count)
-                Player = Units[UnitInput - 1];
-            else
-                Console.WriteLine("Input out of range"); // loop to prompt again
 
             Enemy = new Character("Goblin", 30, 12, 12);
             BattleActive = true;
@@ -52,20 +68,36 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         {
             while (BattleActive)
             {
+                Input = 0;
                 Acted = false;
+
                 Console.WriteLine("=== Turn: " + TurnCounter + " ===");
                 Console.WriteLine("Player Health: " + Player.Health + " Enemy Health: " + Enemy.Health);
 
                 logger.Log("Turn: " + TurnCounter);
+                while(Input <= 0 || Input > 5)
+                {
+                    try
+                    {
+                        Console.WriteLine("Choose your action:");
+                        Console.WriteLine("[1] - Attack");
+                        Console.WriteLine("[2] - Defend");
+                        Console.WriteLine("[3] - Special"); // consider changing "special" to the class specific name
+                        Console.WriteLine("[4] - Information");
+                        Console.WriteLine("[5] - Quit");
 
-                Console.WriteLine("Choose your action:");
-                Console.WriteLine("[1] - Attack");
-                Console.WriteLine("[2] - Defend");
-                Console.WriteLine("[3] - Special"); // consider changing "special" to the class specific name
-                Console.WriteLine("[4] - Information");
-                Console.WriteLine("[5] - Quit");
+                        Input = Convert.ToInt16(Console.ReadLine());
+                    }
+                    catch
+                    {
+                        Console.WriteLine("Invalid input, please enter a value 1 - 5");
+                    }
+                    if (Input <= 0 || Input > 5)
+                    {
+                        Console.WriteLine("Input out of range, please enter a value 1 - 5");
+                    }
+                }
 
-                int Input = Convert.ToInt16(Console.ReadLine());
 
                 if (Input == 1)
                 {
@@ -87,13 +119,15 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                     Info();
                 }
                 else if (Input == 5)
-                    Console.WriteLine("Temp for quitting");
-                else
                 {
-                    Console.WriteLine("Invalid input"); //implement a loop back to the option
+                    Console.WriteLine("Exiting Battle...");
+                    BattleActive = false;
                 }
 
-
+                else
+                {
+                    Console.WriteLine("Invalid input");
+                }
 
                 if (Enemy.Health <= 0)
                 {
@@ -124,11 +158,15 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                 Console.WriteLine("Returning to main menu");
                 logger.Log("Player lost");
             }
-            else
+            else if (Enemy.Health <= 0)
             {
                 Console.WriteLine("=== YOU WIN ===");
                 Console.WriteLine("Returning to main menu");
                 logger.Log("Player won");
+            }
+            else
+            {
+                logger.Log("Battle quit");
             }
         }
 
@@ -191,15 +229,24 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             Console.WriteLine("[1] - " + Player.Name + " (You)");
             Console.WriteLine("[2] - Enemy");
 
-            int Input = Convert.ToInt16(Console.ReadLine()); // try catch exception
 
-            if (Input == 1)
-                Console.WriteLine(Player.ToString());
-            else if (Input == 2)
-                Console.WriteLine(Enemy.ToString());
-            else
+            try
             {
-                Console.WriteLine("Invalid input");
+                int Input = Convert.ToInt16(Console.ReadLine());
+
+                if (Input == 1)
+                    Console.WriteLine(Player.ToString());
+                else if (Input == 2)
+                    Console.WriteLine(Enemy.ToString());
+                else
+                {
+                    Console.WriteLine("Input not recognised, please either 1 or 2");
+                    Info();
+                }
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Invalid input, please enter either 1 or 2");
                 Info();
             }
         }

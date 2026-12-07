@@ -12,7 +12,8 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         private Logger logger;
         public List<Character> Units { get; set; }
 
-        public string SortType { get; set; }
+        public int Input { get; set; }
+
 
         public Character TempChar { get; set; }
 
@@ -24,17 +25,33 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
 
         public List<Character> Sort()
         {
-            Console.WriteLine("What do you want to sort by?");
+            Input = 0;
+            while(Input <= 0 || Input > 6)
+            {
+                try
+                {
+                    Console.WriteLine("What do you want to sort by?");
 
-            Console.WriteLine("Select an action:");
-            Console.WriteLine("[1] - ID");
-            Console.WriteLine("[2] - Name");
-            Console.WriteLine("[3] - Class");
-            Console.WriteLine("[4] - Health");
-            Console.WriteLine("[5] - Attack");
-            Console.WriteLine("[6] - Defence");
+                    Console.WriteLine("Select an action:");
+                    Console.WriteLine("[1] - ID");
+                    Console.WriteLine("[2] - Name");
+                    Console.WriteLine("[3] - Class");
+                    Console.WriteLine("[4] - Health");
+                    Console.WriteLine("[5] - Attack");
+                    Console.WriteLine("[6] - Defence");
 
-            int Input = Convert.ToInt16(Console.ReadLine());
+                    Input = Convert.ToInt16(Console.ReadLine());
+                }
+                catch(Exception)
+                {
+                    Console.WriteLine("Invalid input, please enter a value 1 - 6");
+                }
+
+                if (Input <= 0 || Input > 6)
+                {
+                    Console.WriteLine("Input out of range, please enter a value 1 - 6");
+                }
+            }
 
             // maybe make these into individual functions, clean the main Sort() function
 

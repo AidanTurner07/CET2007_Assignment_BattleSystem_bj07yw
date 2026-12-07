@@ -12,6 +12,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
     {
         private Logger logger;
         public List<Character> Units { get; set; }
+        public int Input { get; set; }
         public string StringSearch { get; set; }
         public int IntSearch { get; set; }
         public bool Matched { get; set; }
@@ -25,16 +26,33 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         public void Search()
         {
             List<Character> MatchList = new List<Character>();
+            Input = 0;
 
-            Console.WriteLine("Would you like to search for a string or an integer"); // could be optimised by taking the search term as a var then checking the type received
+            while(Input != 1 && Input != 2)
+            {
+                try
+                {
+                    Console.WriteLine("Would you like to search for a word or a number"); // could be optimised by taking the search term as a var then checking the type received
 
-            Console.WriteLine("Select an action:");
-            Console.WriteLine("[1] - String");
-            Console.WriteLine("[2] - Integer");
+                    Console.WriteLine("Select an action:");
+                    Console.WriteLine("[1] - Word");
+                    Console.WriteLine("[2] - Number");
 
-            int Input = Convert.ToInt16(Console.ReadLine());
+                    Input = Convert.ToInt16(Console.ReadLine());
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("Invalid input, please enter [1] or [2]");
+                }
 
-            if (Input == 1) // string
+                if(Input != 1 && Input != 2)
+                {
+                    Console.WriteLine("Input out of range, please enter [1] or [2]");
+                }
+            }
+
+
+            if (Input == 1) // string search
             {
                 Console.WriteLine("Enter your search term:");
                 StringSearch = Console.ReadLine();
@@ -55,10 +73,22 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
 
             }
 
-            else if (Input == 2) // int
+
+            else if (Input == 2) // int search
             {
-                Console.WriteLine("Enter your search value:");
-                IntSearch = Convert.ToInt16(Console.ReadLine());
+                while (true)
+                {
+                    try
+                    {
+                        Console.WriteLine("Enter your search value:");
+                        IntSearch = Convert.ToInt16(Console.ReadLine());
+                        break;
+                    }
+                    catch
+                    {
+                        Console.WriteLine("Invalid input, please enter an integer");
+                    }
+                }
 
                 for (int i = 0; i < Units.Count(); i++) // int search
                 {
@@ -75,13 +105,8 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                     {
                         MatchList.Add(Units[i]);
                         Matched = false;
-                    } // used to prevent duplicate entries
+                    }
                 }
-            }
-
-            else
-            {
-                Console.WriteLine("Invalid input");
             }
 
 

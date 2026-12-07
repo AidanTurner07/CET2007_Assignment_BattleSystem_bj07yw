@@ -21,21 +21,32 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         public void Info(List<Character> units)
         {
             Units = units;
-
-            Console.WriteLine("Select a character:");
-            for (int i = 0; i < Units.Count; i++)
+            while (Input <= 0 || Input > Units.Count)
             {
-                Console.WriteLine("[" + (i + 1) + "]" + Units[i].Name + " - " + Units[i].Type);
+                try
+                {
+                    Console.WriteLine("Select a character:");
+                    for (int i = 0; i < Units.Count; i++)
+                    {
+                        Console.WriteLine("[" + (i + 1) + "]" + Units[i].Name + " - " + Units[i].Type);
+                    }
+
+                    Input = Convert.ToInt16(Console.ReadLine());
+                    
+                }
+                catch(Exception)
+                {
+                    Console.WriteLine("Invalid input, please enter a value 1 - " + Units.Count);
+                }
+                if(Input <= 0 || Input > Units.Count)
+                {
+                    Console.WriteLine("Input out of range, please enter a value 1 - " + Units.Count);
+                }
             }
 
-            int Input = Convert.ToInt16(Console.ReadLine());
             if (Input > 0 && Input < Units.Count + 1)
             {
                 Console.WriteLine(Units[Input - 1].ToString());
-            }
-            else
-            {
-                Console.WriteLine("Invalid Input"); //loop back
             }
         }
     }
