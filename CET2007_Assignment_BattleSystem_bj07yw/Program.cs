@@ -13,7 +13,6 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         static void Main(string[] args)
         {
             Logger logger = Logger.GetInstance();
-            //string filePath = "readings.json";
 
             bool Active = true;
             int Input;
