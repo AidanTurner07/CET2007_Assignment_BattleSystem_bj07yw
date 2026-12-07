@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace CET2007_Assignment_BattleSystem_bj07yw
 {
-    internal class Character
+    public class Character
     {
         public int ID { get; set; }
         public string Name { get; set; }

@@ -8,7 +8,7 @@ using WeatherStation;
 
 namespace CET2007_Assignment_BattleSystem_bj07yw
 {
-    internal class CharacterSearch
+    public class CharacterSearch
     {
         private Logger logger;
         public List<Character> Units { get; set; }
@@ -17,10 +17,9 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         public int intSearch { get; set; }
         public bool Matched { get; set; }
 
-        public CharacterSearch(List<Character> units)
+        public CharacterSearch()
         {
             logger = Logger.GetInstance();
-            Units = units;
         }
 
         public void Search(List<Character> Units)

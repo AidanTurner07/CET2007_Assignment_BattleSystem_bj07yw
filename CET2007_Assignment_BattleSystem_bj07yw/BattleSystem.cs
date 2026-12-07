@@ -7,7 +7,7 @@ using WeatherStation;
 
 namespace CET2007_Assignment_BattleSystem_bj07yw
 {
-    internal class BattleSystem
+    public class BattleSystem
     {
         private Logger logger;
         public Character Player { get; set; }
@@ -19,7 +19,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         public bool BattleActive { get; set; }
         public bool Acted { get; set; }
 
-        public BattleSystem(List<Character> units)
+        public BattleSystem()
         {
             logger = Logger.GetInstance();
         }
@@ -173,7 +173,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         public int Attack(int attack, int defence, int health, bool defending) // has input variables to work for both player and enemy attacks
         {
 
-            int damage = (attack / defence) * attack; // damage = attack if attack = defence, double the defence means half the damage, half the defence doubles the damage
+            int damage = attack * attack / defence; // damage = attack if attack = defence, double the defence means half the damage, half the defence doubles the damage
 
             if (defending) // using a variable within the function incase the enemy gets the ability to defend + code clarity
                 damage = damage / 2;

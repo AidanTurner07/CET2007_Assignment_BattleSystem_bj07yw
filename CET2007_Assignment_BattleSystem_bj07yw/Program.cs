@@ -23,10 +23,10 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             Units.Add(new Character(2, "Evelyn", "Archer", 20, 18, 8));
             Units.Add(new Character(3, "Jade", "Mage", 25, 12, 12));
 
-            BattleSystem battleSystem = new BattleSystem(Units);
-            CharacterSearch charSearcher = new CharacterSearch(Units);
-            CharacterSort charSorter = new CharacterSort(Units);
-            CharacterInformation charInfo = new CharacterInformation(Units);
+            BattleSystem battleSystem = new BattleSystem();
+            CharacterSearch charSearcher = new CharacterSearch();
+            CharacterSort charSorter = new CharacterSort();
+            CharacterInformation charInfo = new CharacterInformation();
 
             logger.Log("Game Started");
 

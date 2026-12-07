@@ -7,15 +7,14 @@ using WeatherStation;
 
 namespace CET2007_Assignment_BattleSystem_bj07yw
 {
-    internal class CharacterInformation
+    public class CharacterInformation
     {
         private Logger logger;
         public List<Character> Units { get; set; }
         public int Input { get; set; }
-        public CharacterInformation(List<Character> units)
+        public CharacterInformation()
         {
             logger = Logger.GetInstance();
-            Units = units;
         }
 
         public void Info(List<Character> Units)

@@ -7,7 +7,7 @@ using WeatherStation;
 
 namespace CET2007_Assignment_BattleSystem_bj07yw
 {
-    internal class CharacterSort
+    public class CharacterSort
     {
         private Logger logger;
         public List<Character> Units { get; set; }
@@ -17,10 +17,9 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
 
         public Character TempChar { get; set; }
 
-        public CharacterSort(List<Character> units)
+        public CharacterSort()
         {
             logger = Logger.GetInstance();
-            Units = units;
         }
 
         public List<Character> Sort(List<Character> Units)
