@@ -13,7 +13,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         static void Main(string[] args)
         {
             Logger logger = Logger.GetInstance();
-            string filePath = "readings.json";
+            //string filePath = "readings.json";
 
             bool Active = true;
             int Input;
@@ -48,9 +48,9 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                         battleSystem.BattleStart(Units);
                     }
                     else if (Input == 2) // Search
-                        charSearcher.Search();
+                        charSearcher.Search(Units);
                     else if (Input == 3) // Sort
-                        Units = charSorter.Sort();
+                        Units = charSorter.Sort(Units);
                     else if (Input == 4) // Info
                     {
                         charInfo.Info(Units);

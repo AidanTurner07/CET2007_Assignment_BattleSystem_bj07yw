@@ -13,8 +13,8 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         private Logger logger;
         public List<Character> Units { get; set; }
         public int Input { get; set; }
-        public string StringSearch { get; set; }
-        public int IntSearch { get; set; }
+        public string stringSearch { get; set; }
+        public int intSearch { get; set; }
         public bool Matched { get; set; }
 
         public CharacterSearch(List<Character> units)
@@ -23,7 +23,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             Units = units;
         }
 
-        public void Search()
+        public void Search(List<Character> Units)
         {
             List<Character> MatchList = new List<Character>();
             Input = 0;
@@ -55,22 +55,8 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             if (Input == 1) // string search
             {
                 Console.WriteLine("Enter your search term:");
-                StringSearch = Console.ReadLine();
-
-                for (int i = 0; i < Units.Count(); i++) // string search
-                {
-                    if (Units[i].Name == StringSearch)
-                        Matched = true;
-                    else if (Units[i].Type == StringSearch)
-                        Matched = true;
-
-                    if (Matched) // used to prevent duplicate entries
-                    {
-                        MatchList.Add(Units[i]);
-                        Matched = false;
-                    }
-                }
-
+                stringSearch = Console.ReadLine();
+                MatchList = StringSearch(stringSearch, Units);
             }
 
 
@@ -81,7 +67,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                     try
                     {
                         Console.WriteLine("Enter your search value:");
-                        IntSearch = Convert.ToInt16(Console.ReadLine());
+                        intSearch = Convert.ToInt16(Console.ReadLine());
                         break;
                     }
                     catch
@@ -89,24 +75,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                         Console.WriteLine("Invalid input, please enter an integer");
                     }
                 }
-
-                for (int i = 0; i < Units.Count(); i++) // int search
-                {
-                    if (Units[i].ID == IntSearch)
-                        Matched = true;
-                    else if (Units[i].Health == IntSearch)
-                        Matched = true;
-                    else if (Units[i].Attack == IntSearch)
-                        Matched = true;
-                    else if (Units[i].Defence == IntSearch)
-                        Matched = true;
-
-                    if (Matched) // used to prevent duplicate entries
-                    {
-                        MatchList.Add(Units[i]);
-                        Matched = false;
-                    }
-                }
+                MatchList = IntSearch(intSearch, Units);
             }
 
 
@@ -123,6 +92,50 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                 Console.WriteLine("No matches found");
 
             MatchList.Clear();
+        }
+
+        public List<Character> StringSearch(string Search, List<Character> SearchList)
+        {
+            List<Character> matchList = new List<Character>();
+
+            for (int i = 0; i < SearchList.Count(); i++) // string search
+            {
+                if (SearchList[i].Name == Search)
+                    Matched = true;
+                else if (SearchList[i].Type == Search)
+                    Matched = true;
+
+                if (Matched) // used to prevent duplicate entries
+                {
+                    matchList.Add(SearchList[i]);
+                    Matched = false;
+                }
+            }
+            return matchList;
+        }
+
+        public List<Character> IntSearch(int Search, List<Character> SearchList)
+        {
+            List<Character> matchList = new List<Character>();
+
+            for (int i = 0; i < SearchList.Count(); i++) // int search
+            {
+                if (SearchList[i].ID == Search)
+                    Matched = true;
+                else if (SearchList[i].Health == Search)
+                    Matched = true;
+                else if (SearchList[i].Attack == Search)
+                    Matched = true;
+                else if (SearchList[i].Defence == Search)
+                    Matched = true;
+
+                if (Matched) // used to prevent duplicate entries
+                {
+                    matchList.Add(SearchList[i]);
+                    Matched = false;
+                }
+            }
+            return matchList;
         }
     }
 }

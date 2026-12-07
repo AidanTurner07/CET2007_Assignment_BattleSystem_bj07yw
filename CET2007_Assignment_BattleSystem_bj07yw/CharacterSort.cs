@@ -23,7 +23,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             Units = units;
         }
 
-        public List<Character> Sort()
+        public List<Character> Sort(List<Character> Units)
         {
             Input = 0;
             while(Input <= 0 || Input > 6)
@@ -57,104 +57,32 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
 
             if (Input == 1) // ID sort
             {
-                for (int i = 1; i < Units.Count(); i++)
-                {
-                    int key = Units[i].ID;
-                    TempChar = Units[i]; // Holds the full character of the key
-                    int j = i - 1;
-
-                    while (j >= 0 && Units[j].ID > key)
-                    {
-                        Units[j + 1] = Units[j];
-                        j--;
-                    }
-                    Units[j + 1] = TempChar; // Modified to work with a class
-                }
+                Units = IDSort(Units);
             }
 
             else if (Input == 2) // Name Sort
             {
-                for (int i = 1; i < Units.Count(); i++)
-                {
-                    string key = Units[i].Name;
-                    TempChar = Units[i];
-                    int j = i - 1;
-
-                    while (j >= 0 && Units[j].Name.CompareTo(key) > 0) // modified to operate with a string
-                    {
-                        Units[j + 1].Name = Units[j].Name;
-                        j--;
-                    }
-                    Units[j + 1] = TempChar;
-                }
+                Units = NameSort(Units);
             }
 
             else if (Input == 3) // Type / Class Sort
             {
-                for (int i = 1; i < Units.Count(); i++)
-                {
-                    string key = Units[i].Type;
-                    TempChar = Units[i];
-                    int j = i - 1;
-
-                    while (j >= 0 && Units[j].Type.CompareTo(key) > 0) // modified to operate with a string
-                    {
-                        Units[j + 1].Type = Units[j].Type;
-                        j--;
-                    }
-                    Units[j + 1] = TempChar;
-                }
+                Units = ClassSort(Units);
             }
 
             else if (Input == 4) // Health Sort
             {
-                for (int i = 1; i < Units.Count(); i++)
-                {
-                    int key = Units[i].Health;
-                    TempChar = Units[i];
-                    int j = i - 1;
-
-                    while (j >= 0 && Units[j].Health < key) // flips the comparitor to make the sorted list highest first
-                    {
-                        Units[j + 1].Health = Units[j].Health;
-                        j--;
-                    }
-                    Units[j + 1] = TempChar;
-                }
+                Units = HealthSort(Units);
             }
 
             else if (Input == 5) // Attack Sort
             {
-                for (int i = 1; i < Units.Count(); i++)
-                {
-                    int key = Units[i].Attack;
-                    TempChar = Units[i];
-                    int j = i - 1;
-
-                    while (j >= 0 && Units[j].Attack < key)
-                    {
-                        Units[j + 1].Attack = Units[j].Attack;
-                        j--;
-                    }
-                    Units[j + 1] = TempChar;
-                }
+                Units = AttackSort(Units);
             }
 
             else if (Input == 6) // Defence Sort
             {
-                for (int i = 1; i < Units.Count(); i++)
-                {
-                    int key = Units[i].Defence;
-                    TempChar = Units[i];
-                    int j = i - 1;
-
-                    while (j >= 0 && Units[j].Defence < key)
-                    {
-                        Units[j + 1].Defence = Units[j].Defence;
-                        j--;
-                    }
-                    Units[j + 1] = TempChar;
-                }
+                Units = DefenceSort(Units);
             }
 
             else
@@ -171,6 +99,113 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
 
             return Units;
 
+        }
+        public List<Character> IDSort(List<Character> Units)
+        {
+            for (int i = 1; i < Units.Count(); i++)
+            {
+                int key = Units[i].ID;
+                TempChar = Units[i]; // Holds the full character of the key
+                int j = i - 1;
+
+                while (j >= 0 && Units[j].ID > key)
+                {
+                    Units[j + 1] = Units[j];
+                    j--;
+                }
+                Units[j + 1] = TempChar; // Modified to work with a class
+            }
+            return Units;
+        }
+
+        public List<Character> NameSort(List<Character> Units)
+        {
+            for (int i = 1; i < Units.Count(); i++)
+            {
+                string key = Units[i].Name;
+                TempChar = Units[i];
+                int j = i - 1;
+
+                while (j >= 0 && Units[j].Name.CompareTo(key) > 0) // modified to operate with a string
+                {
+                    Units[j + 1] = Units[j];
+                    j--;
+                }
+                Units[j + 1] = TempChar;
+            }
+            return Units;
+        }
+
+        public List<Character> ClassSort(List<Character> Units)
+        {
+            for (int i = 1; i < Units.Count(); i++)
+            {
+                string key = Units[i].Type;
+                TempChar = Units[i];
+                int j = i - 1;
+
+                while (j >= 0 && Units[j].Type.CompareTo(key) > 0) // modified to operate with a string
+                {
+                    Units[j + 1] = Units[j];
+                    j--;
+                }
+                Units[j + 1] = TempChar;
+            }
+            return Units;
+        }
+
+        public List<Character> HealthSort(List<Character> Units)
+        {
+            for (int i = 1; i < Units.Count(); i++)
+            {
+                int key = Units[i].Health;
+                TempChar = Units[i];
+                int j = i - 1;
+
+                while (j >= 0 && Units[j].Health < key) // flips the comparitor to make the sorted list highest first
+                {
+                    Units[j + 1] = Units[j];
+                    j--;
+                }
+                Units[j + 1] = TempChar;
+            }
+            return Units;
+        }
+
+        public List<Character> AttackSort(List<Character> Units)
+        {
+            for (int i = 1; i < Units.Count(); i++)
+            {
+                int key = Units[i].Attack;
+                TempChar = Units[i];
+                int j = i - 1;
+
+                while (j >= 0 && Units[j].Attack < key)
+                {
+                    Units[j + 1] = Units[j];
+                    j--;
+                }
+                Units[j + 1] = TempChar;
+            }
+            return Units;
+        }
+
+        public List<Character> DefenceSort(List<Character> Units)
+        {
+            for (int i = 1; i < Units.Count(); i++)
+            {
+                int key = Units[i].Defence;
+                TempChar = Units[i];
+                int j = i - 1;
+
+                while (j >= 0 && Units[j].Defence < key)
+                {
+                    Units[j + 1] = Units[j];
+                    j--;
+                }
+                Units[j + 1] = TempChar;
+            }
+            return Units;
         }
     }
 }

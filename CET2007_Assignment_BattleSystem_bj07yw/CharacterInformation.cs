@@ -18,9 +18,9 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             Units = units;
         }
 
-        public void Info(List<Character> units)
+        public void Info(List<Character> Units)
         {
-            Units = units;
+            Input = 0;
             while (Input <= 0 || Input > Units.Count)
             {
                 try

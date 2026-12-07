@@ -22,13 +22,12 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
         public BattleSystem(List<Character> units)
         {
             logger = Logger.GetInstance();
-            Units = units;
         }
 
         public void BattleStart(List<Character> units) // initialises values for the battle (the player's chosen character and an enemy to fight)
         {
-            logger.Log("Battle Started");
             Units = units;
+            logger.Log("Battle Started");
             Player = null;
             Input = 0;
 
@@ -70,6 +69,7 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             {
                 Input = 0;
                 Acted = false;
+                Defending = false;
 
                 Console.WriteLine("=== Turn: " + TurnCounter + " ===");
                 Console.WriteLine("Player Health: " + Player.Health + " Enemy Health: " + Enemy.Health);
@@ -107,16 +107,16 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                 else if (Input == 2)
                 {
                     logger.Log("Player defends");
-                    Defend();
+                    Defending = Defend();
                 }
                 else if (Input == 3)
                 {
                     logger.Log("Player uses a special");
-                    Special();
+                    Special(Player, Enemy);
                 }
                 else if (Input == 4)
                 {
-                    Info();
+                    Info(Player, Enemy);
                 }
                 else if (Input == 5)
                 {
@@ -188,14 +188,14 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             return health;
         }
 
-        public void Defend()
+        public bool Defend()
         {
             Console.WriteLine("You defend for the next attack!");
-            Defending = true;
             Acted = true;
+            return true;
         }
 
-        public void Special()
+        public void Special(Character Player, Character Enemy)
         {
             if (Player.Type == "Knight")
             {
@@ -223,12 +223,11 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
             Acted = true;
         }
 
-        public void Info()
+        public void Info(Character Player, Character Enemy)
         {
             Console.WriteLine("Who do you want to inspect?");
             Console.WriteLine("[1] - " + Player.Name + " (You)");
             Console.WriteLine("[2] - Enemy");
-
 
             try
             {
@@ -241,13 +240,13 @@ namespace CET2007_Assignment_BattleSystem_bj07yw
                 else
                 {
                     Console.WriteLine("Input not recognised, please either 1 or 2");
-                    Info();
+                    Info(Player, Enemy);
                 }
             }
             catch (Exception)
             {
                 Console.WriteLine("Invalid input, please enter either 1 or 2");
-                Info();
+                Info(Player, Enemy);
             }
         }
     }
