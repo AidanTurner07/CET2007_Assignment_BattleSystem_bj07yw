@@ -4,7 +4,7 @@ using System.ComponentModel.Design;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using WeatherStation;
+using BattleSystemLog;
 
 namespace CET2007_Assignment_BattleSystem_bj07yw
 {

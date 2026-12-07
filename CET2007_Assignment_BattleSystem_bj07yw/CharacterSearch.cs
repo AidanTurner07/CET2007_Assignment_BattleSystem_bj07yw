@@ -4,18 +4,18 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using WeatherStation;
+using BattleSystemLog;
 
 namespace CET2007_Assignment_BattleSystem_bj07yw
 {
     public class CharacterSearch
     {
         private Logger logger;
-        public List<Character> Units { get; set; }
-        public int Input { get; set; }
-        public string stringSearch { get; set; }
-        public int intSearch { get; set; }
-        public bool Matched { get; set; }
+        private List<Character> Units { get; set; }
+        private int Input { get; set; }
+        private string stringSearch { get; set; }
+        private int intSearch { get; set; }
+        private bool Matched { get; set; }
 
         public CharacterSearch()
         {

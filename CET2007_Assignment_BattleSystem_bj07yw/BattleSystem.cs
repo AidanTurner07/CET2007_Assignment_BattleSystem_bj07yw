@@ -3,21 +3,21 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using WeatherStation;
+using BattleSystemLog;
 
 namespace CET2007_Assignment_BattleSystem_bj07yw
 {
     public class BattleSystem
     {
         private Logger logger;
-        public Character Player { get; set; }
-        public Character Enemy { get; set; }
-        public List<Character> Units { get; set; }
-        public int TurnCounter { get; set; }
-        public int Input { get; set; }
-        public bool Defending { get; set; }
-        public bool BattleActive { get; set; }
-        public bool Acted { get; set; }
+        private Character Player { get; set; }
+        private Character Enemy { get; set; }
+        private List<Character> Units { get; set; }
+        private int TurnCounter { get; set; }
+        private int Input { get; set; }
+        private bool Defending { get; set; }
+        private bool BattleActive { get; set; }
+        private bool Acted { get; set; }
 
         public BattleSystem()
         {

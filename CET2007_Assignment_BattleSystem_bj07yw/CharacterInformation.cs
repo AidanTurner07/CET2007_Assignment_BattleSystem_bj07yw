@@ -3,15 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using WeatherStation;
+using BattleSystemLog;
 
 namespace CET2007_Assignment_BattleSystem_bj07yw
 {
     public class CharacterInformation
     {
         private Logger logger;
-        public List<Character> Units { get; set; }
-        public int Input { get; set; }
+        private List<Character> Units { get; set; }
+        private int Input { get; set; }
         public CharacterInformation()
         {
             logger = Logger.GetInstance();
